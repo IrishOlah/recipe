@@ -1,0 +1,312 @@
+/* We use :root to store reusable custom color variables.
+   These variables can later be used with var(--variable-name) in different parts of the stylesheet. */
+:root {
+  --purple: #4b0d3a;   /* Main dark purple used in the header, footer, and banner */
+  --purple-2: #6b1a52; /* Slightly lighter purple used for hover states */
+}
+
+/* We set html and body to full height so the page can stretch properly.
+   This helps the footer stay at the bottom on shorter pages. */
+html,
+body {
+  height: 100%;
+  margin: 0;          /* Removes the browser's default margin */
+  padding: 0;         /* Removes the browser's default padding */
+  overflow-x: hidden; /* Prevents unwanted horizontal scrolling */
+}
+
+/* We turn the body into a vertical flex container.
+   This helps keep the header at the top, the footer at the bottom,
+   and lets the main content grow in between. */
+body {
+  min-height: 100vh;        /* Makes the page at least as tall as the full screen height */
+  display: flex;            /* Enables flexbox layout */
+  flex-direction: column;   /* Stacks the page sections vertically */
+  -ms-overflow-style: none; /* Hides the scrollbar in older Microsoft browsers */
+  scrollbar-width: none;    /* Hides the scrollbar in Firefox */
+}
+
+/* This hides the scrollbar in Chrome, Safari, and other WebKit browsers. */
+body::-webkit-scrollbar {
+  display: none;
+}
+
+/* We let the main section grow so it fills the remaining space.
+   This is what helps push the footer down to the bottom. */
+main {
+  flex: 1;
+}
+
+/* This styles the wrapper around the logo link.
+   We use inline-block so the logo area stays neat and only takes the space it needs. */
+.brand-logo {
+  display: inline-block;
+  line-height: 1; /* Removes extra line-height space around the logo */
+}
+
+/* This styles the actual logo image.
+   We keep the height fixed while allowing the width to adjust automatically. */
+.site-logo {
+  height: 60px;
+  width: auto;
+  display: block; /* Helps remove small spacing issues around inline images */
+}
+
+/* This sets the background color of the main navigation bar. */
+.main-nav {
+  background: var(--purple);
+}
+
+/* These are our custom navigation links in the header.
+   We styled them to look cleaner and more polished than the default link style. */
+.nav-link-custom {
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  transition: all 0.2s ease-in-out;
+  font-family: "Poppins", sans-serif;
+}
+
+/* These styles appear when the user hovers over or focuses on a navigation link. */
+.nav-link-custom:hover,
+.nav-link-custom:focus {
+  color: #f3d9ff;
+  background-color: rgba(255, 255, 255, 0.08);
+  text-decoration: none;
+}
+
+/* This changes the nav link color while it is being actively clicked. */
+.nav-link-custom:active {
+  color: #e9c2ff;
+}
+
+/* This is the custom style for the search button in the header. */
+.btn-search {
+  background: var(--purple);
+  color: #fff;
+  border: 0;
+  border-radius: 0;
+  font-family: "Poppins", sans-serif;
+}
+
+/* This changes the search button slightly when the user hovers over it. */
+.btn-search:hover {
+  background: var(--purple-2);
+  color: #fff;
+}
+
+/* This is our custom purple button style used in different parts of the site. */
+.btn-purple {
+  font-family: "Poppins", sans-serif;
+  background-color: #6f2c91;
+  border-color: #6f2c91;
+  color: #fff;
+}
+
+/* These styles are used when the purple button is hovered, focused, active, or open. */
+.btn-purple:hover,
+.btn-purple:focus,
+.btn-purple:active,
+.btn-purple.show {
+  background-color: #5a2377;
+  border-color: #5a2377;
+  color: #fff;
+  box-shadow: 0 0 0 0.25rem rgba(111, 44, 145, 0.25);
+}
+
+/* This is our custom purple alert style used for feedback messages. */
+.alert-purple {
+  background-color: #f3e8fb;
+  border: 1px solid #d2b4ea;
+  color: #5b1e78;
+  font-family: "Poppins", sans-serif;
+  font-weight: 600;
+  border-radius: 10px;
+  padding: 10px 14px;
+}
+
+/* This styles the featured banner section. */
+.featured-banner {
+  background: var(--purple);
+  color: #fff;
+  padding: 22px 0;
+  margin-bottom: 20px;
+}
+
+/* This styles the main heading inside the featured banner. */
+.featured-banner h1 {
+  text-align: center;
+  font-family: Georgia, serif;
+  font-weight: 500;
+  margin: 0;
+}
+
+/* This is a general style for section titles. */
+.section-title {
+  font-family: Georgia, serif;
+  font-weight: 500;
+}
+
+/* Make all headings consistent across the site. */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: Georgia, serif;
+}
+
+/* This is a custom wrapper for recipe cards if that layout is used. */
+.recipe-card {
+  background: var(--pink);
+  padding: 16px;
+}
+
+/* This is the placeholder or inner image area used in some card layouts. */
+.recipe-img {
+  background: #fff;
+  height: 110px;
+  border: 2px solid rgba(0, 0, 0, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-family: "Poppins", sans-serif;
+  margin-bottom: 12px;
+}
+
+/* This styles the lower part of a custom card layout. */
+.card-bottom {
+  display: flex;
+  gap: 12px;
+  align-items: stretch;
+}
+
+/* This styles the left side inside the card-bottom section. */
+.card-left {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* This styles the main image used in Bootstrap cards. */
+.card-img-top {
+  height: 220px;
+  object-fit: cover;
+  width: 100%;
+}
+
+/* This styles the recipe name area if that custom layout is used. */
+.recipe-name {
+  color: #fff;
+  font-family: Georgia, serif;
+  padding: 10px;
+}
+
+/* These are the styles for the View and User buttons. */
+.btn-view,
+.btn-user {
+  background: #fff !important;
+  border-radius: 0 !important;
+  border: 1px solid rgba(0, 0, 0, 0.15) !important;
+  font-family: "Poppins", sans-serif;
+  padding: 8px 12px !important;
+  color: #111 !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+
+/* This gives the smaller user button a fixed width. */
+.btn-user {
+  width: 90px;
+}
+
+/* This is the base style for the footer. */
+.site-footer {
+  background: var(--purple);
+  color: #ffffff;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  overflow: visible;
+}
+
+/* This styles the left footer group that holds the clickable footer items. */
+.footer-left {
+  flex-wrap: wrap;
+}
+
+/* Each footer item acts as a positioning parent for its dropdown content. */
+.footer-item {
+  position: relative;
+}
+
+/* These are the clickable text buttons used in the footer. */
+.footer-toggle {
+  background: none;
+  border: none;
+  color: #ffffff;
+  font-family: "Poppins", sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  padding: 0;
+  cursor: pointer;
+  text-align: left;
+}
+
+/* This changes the footer toggle color when hovered or focused. */
+.footer-toggle:hover,
+.footer-toggle:focus {
+  color: #f3d9ff;
+}
+
+/* This styles the hidden collapsible footer panel.
+   We position it above the footer item so it opens upward instead of downward. */
+.footer-dropdown {
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 0;
+  z-index: 1050;
+  min-width: 260px;
+}
+
+/* This styles the inner content box shown inside the footer popup. */
+.footer-content {
+  background-color: #ffffff;
+  color: #5b1e78;
+  font-family: "Poppins", sans-serif;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  padding: 12px 14px;
+  border-radius: 10px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* This styles the copyright text on the right side of the footer. */
+.footer-copy {
+  font-family: "Poppins", sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #ffffff;
+  white-space: nowrap;
+}
+
+/* Decorative follow button styling in community page */
+.fake-follow-btn {
+  display: inline-block;
+  transition: all 0.2s ease;
+  cursor: pointer;
+  font-family: "Poppins", sans-serif;
+}
+
+.fake-follow-btn:hover {
+  background-color: #0d6efd;
+  color: #ffffff;
+  border-color: #0d6efd;
+}
