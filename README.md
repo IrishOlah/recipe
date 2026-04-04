@@ -7,6 +7,7 @@ Start the server
 Run the project and open port 3000 in the browser using the forwarded port.
 
 Set up the database
+
 Open phpMyAdmin from the forwarded port.  
 Create a new database named mydb.  
 Import the included .sql file into this database.
@@ -17,6 +18,7 @@ Go to:
 /assets/config/db.php
 
 Make sure the database credentials match the Codespaces setup:
+
 define('DB_HOST', 'mysql');
 define('DB_NAME', 'mydb');
 define('DB_USER', 'user');
